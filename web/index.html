@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prix Airbnb : estimateur et marché</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+
+  <!-- ===== En-tête ===== -->
+  <header class="haut">
+    <div class="conteneur">
+      <div class="marque">
+        <span class="logo">€</span>
+        <div>
+          <h1>Prix Airbnb</h1>
+          <p>Estime le prix d'une nuit et explore le marché de 4 villes</p>
+        </div>
+      </div>
+      <nav class="onglets">
+        <button class="onglet actif" data-page="estimer">Estimer mon prix</button>
+        <button class="onglet" data-page="marche">Explorer le marché</button>
+        <button class="onglet" data-page="modele">Le modèle</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="conteneur">
+
+    <!-- ===== Page 1 : estimer ===== -->
+    <section id="page-estimer" class="page actif">
+      <div class="grille-estimer">
+
+        <!-- formulaire -->
+        <div class="carte-blanche">
+          <h2>Ton logement</h2>
+
+          <label class="etiquette">Ville</label>
+          <div id="pills-ville-estimer" class="pills"></div>
+
+          <div class="champs">
+            <div>
+              <label class="etiquette" for="type-logement">Type de logement</label>
+              <select id="type-logement"></select>
+            </div>
+            <div>
+              <label class="etiquette" for="type-propriete">Type de bien</label>
+              <select id="type-propriete"></select>
+            </div>
+            <div>
+              <label class="etiquette" for="capacite">Voyageurs</label>
+              <input id="capacite" type="number" min="1" max="16" value="2">
+            </div>
+            <div>
+              <label class="etiquette" for="chambres">Chambres</label>
+              <input id="chambres" type="number" min="0" max="10" value="1">
+            </div>
+            <div>
+              <label class="etiquette" for="lits">Lits</label>
+              <input id="lits" type="number" min="1" max="20" value="1">
+            </div>
+            <div>
+              <label class="etiquette" for="salles-de-bain">Salles de bain</label>
+              <input id="salles-de-bain" type="number" min="0" max="8" step="0.5" value="1">
+            </div>
+            <div>
+              <label class="etiquette" for="nb-equipements">Nombre d'équipements</label>
+              <input id="nb-equipements" type="number" min="0" max="120" value="30">
+            </div>
+            <div>
+              <label class="etiquette" for="mois">Mois du séjour</label>
+              <select id="mois"></select>
+            </div>
+          </div>
+
+          <label class="case"><input id="partagee" type="checkbox"> Salle de bain partagée</label>
+
+          <label class="etiquette">Équipements</label>
+          <div id="chips-equipements" class="chips"></div>
+
+          <details class="avance">
+            <summary>Options avancées (hôte et avis)</summary>
+            <div class="champs">
+              <div>
+                <label class="etiquette" for="nuits-min">Nuits minimum</label>
+                <input id="nuits-min" type="number" min="1" max="365" value="2">
+              </div>
+              <div>
+                <label class="etiquette" for="nb-annonces-hote">Annonces de l'hôte</label>
+                <input id="nb-annonces-hote" type="number" min="1" max="500" value="1">
+              </div>
+              <div>
+                <label class="etiquette" for="anciennete">Ancienneté de l'hôte (ans)</label>
+                <input id="anciennete" type="number" min="0" max="20" step="0.5" value="3">
+              </div>
+              <div>
+                <label class="etiquette" for="nb-avis">Nombre d'avis</label>
+                <input id="nb-avis" type="number" min="0" max="2000" value="0">
+              </div>
+              <div>
+                <label class="etiquette" for="note">Note (sur 5, vide si aucun avis)</label>
+                <input id="note" type="number" min="1" max="5" step="0.05" placeholder="ex : 4.8">
+              </div>
+            </div>
+            <label class="case"><input id="superhost" type="checkbox"> Superhôte</label>
+            <label class="case"><input id="instantanee" type="checkbox"> Réservation instantanée</label>
+          </details>
+
+          <button id="btn-estimer" class="bouton">Estimer le prix</button>
+          <p id="erreur-estimation" class="erreur cache"></p>
+        </div>
+
+        <!-- carte + résultat -->
+        <div class="colonne">
+          <div class="carte-blanche">
+            <h2>Place ton logement</h2>
+            <p class="aide">Clique sur la carte pour choisir l'emplacement, le prix se met à jour tout seul.</p>
+            <div id="carte-estimer" class="carte"></div>
+          </div>
+
+          <div class="carte-blanche resultat">
+            <div id="resultat-vide" class="vide">
+              <div class="vide-rond">€</div>
+              <p>Remplis le formulaire puis clique sur <b>Estimer le prix</b>.</p>
+            </div>
+
+            <div id="resultat-contenu" class="cache">
+              <span class="petit">Prix estimé pour une nuit</span>
+              <div id="prix-grand" class="prix-grand">0 €</div>
+              <p id="quartier-info" class="aide"></p>
+
+              <div class="jauge">
+                <div class="jauge-barre"><div id="jauge-marqueur" class="jauge-marqueur"></div></div>
+                <div class="jauge-textes"><span id="jauge-bas"></span><span id="jauge-haut"></span></div>
+                <p class="aide">Fourchette probable : le vrai prix tombe dedans environ 8 fois sur 10.</p>
+              </div>
+
+              <h3>Pourquoi ce prix ?</h3>
+              <p class="aide">En rose, ce qui fait monter le prix. En bleu, ce qui le fait baisser.</p>
+              <div id="effets"></div>
+
+              <h3>Annonces comparables près de chez toi</h3>
+              <div id="comparables"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Page 2 : marché ===== -->
+    <section id="page-marche" class="page">
+      <div id="pills-ville-marche" class="pills grandes"></div>
+
+      <div class="kpis">
+        <div class="kpi bleu"><span class="petit">Annonces analysées</span><b id="kpi-nb">0</b></div>
+        <div class="kpi rose"><span class="petit">Prix médian par nuit</span><b id="kpi-prix">0</b></div>
+        <div class="kpi jaune"><span class="petit">Quartier le plus cher</span><b id="kpi-quartier">-</b></div>
+        <div class="kpi violet"><span class="petit">Données du</span><b id="kpi-date">-</b></div>
+      </div>
+
+      <div class="grille-marche">
+        <div class="carte-blanche">
+          <h2>Carte des prix</h2>
+          <p class="aide">Passe la souris sur un point pour voir l'annonce.</p>
+          <div id="carte-marche" class="carte haute"></div>
+          <div class="legende">
+            <span>moins cher</span><div class="legende-barre"></div><span>plus cher</span>
+          </div>
+        </div>
+        <div class="colonne">
+          <div class="carte-blanche">
+            <h2>Quartiers les plus chers</h2>
+            <div class="zone-graph"><canvas id="graph-quartiers"></canvas></div>
+          </div>
+          <div class="carte-blanche">
+            <h2>Répartition des prix</h2>
+            <div class="zone-graph"><canvas id="graph-repartition"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="carte-blanche">
+        <h2>Évolution du prix médian</h2>
+        <p id="evolution-note" class="aide">Une courbe par ville, un point par date de récupération des données.</p>
+        <div class="zone-graph grande"><canvas id="graph-evolution"></canvas></div>
+      </div>
+    </section>
+
+    <!-- ===== Page 3 : modèle ===== -->
+    <section id="page-modele" class="page">
+      <div class="kpis">
+        <div class="kpi bleu"><span class="petit">Erreur moyenne du modèle</span><b id="m-mae">0</b></div>
+        <div class="kpi jaune"><span class="petit">Erreur de la baseline</span><b id="m-base">0</b></div>
+        <div class="kpi rose"><span class="petit">Gain face à la baseline</span><b id="m-gain">0</b></div>
+        <div class="kpi violet"><span class="petit">Prix à moins de 20 % d'écart</span><b id="m-pct">0</b></div>
+      </div>
+
+      <div class="grille-modele">
+        <div class="carte-blanche">
+          <h2>Erreur moyenne par ville</h2>
+          <p class="aide">Plus la barre est basse, mieux c'est. La baseline donne simplement le prix médian du quartier.</p>
+          <div class="zone-graph"><canvas id="graph-villes"></canvas></div>
+        </div>
+        <div class="carte-blanche">
+          <h2>Prix réel contre prix prédit</h2>
+          <p class="aide">Sur des annonces que le modèle n'a jamais vues. Plus les points sont proches de la ligne, mieux c'est.</p>
+          <div class="zone-graph"><canvas id="graph-points"></canvas></div>
+        </div>
+      </div>
+
+      <div class="grille-modele">
+        <div class="carte-blanche">
+          <h2>Ce qui compte le plus pour le prix</h2>
+          <div class="zone-graph grande"><canvas id="graph-importance"></canvas></div>
+        </div>
+        <div class="carte-blanche">
+          <h2>Comment on a testé le modèle</h2>
+          <ul class="liste">
+            <li>Une même annonce apparaît à plusieurs dates dans les données. On découpe donc <b>par annonce</b> : une annonce est soit dans l'entraînement, soit dans le test, jamais dans les deux.</li>
+            <li>Le test utilise seulement la <b>date la plus récente</b> de chaque ville, comme si on prédisait le prix affiché aujourd'hui.</li>
+            <li>Le modèle est un <b>CatBoost</b> qui apprend le logarithme du prix, puis on revient en euros.</li>
+            <li>La fourchette vient des erreurs du modèle sur un jeu de validation à part.</li>
+          </ul>
+          <p id="m-details" class="aide"></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">Données : Inside Airbnb. Projet d'école, les prix sont des estimations.</div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="/web/script.js"></script>
+</body>
+</html>
