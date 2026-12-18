@@ -2,4 +2,7 @@ pandas
 numpy
 requests
 catboost
+lightgbm
+scikit-learn
+joblib
 flask

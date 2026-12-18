@@ -4,5 +4,6 @@
         "*.parquet": "duckdb.dataFileViewer",
         "*.csv": "duckdb.dataFileViewer",
         "*.tsv": "duckdb.dataFileViewer"
-    }
+    },
+    "python-envs.defaultEnvManager": "ms-python.python:system"
 }

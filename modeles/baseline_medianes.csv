@@ -1,0 +1,479 @@
+ville,quartier,type_logement,baseline
+bordeaux,3M-Bourgailh,Chambre privée,44.0
+bordeaux,3M-Bourgailh,Logement entier,92.0
+bordeaux,Ambars-et-Lagrave,Chambre privée,45.0
+bordeaux,Ambars-et-Lagrave,Logement entier,102.705
+bordeaux,Ambs,Chambre privée,42.0
+bordeaux,Ambs,Logement entier,154.25
+bordeaux,Arago-La Chataigneraie,Chambre privée,47.0
+bordeaux,Arago-La Chataigneraie,Logement entier,107.25
+bordeaux,Arlac,Chambre privée,51.75
+bordeaux,Arlac,Logement entier,92.5
+bordeaux,Artigues-Prs-Bordeaux,Chambre privée,52.0
+bordeaux,Artigues-Prs-Bordeaux,Logement entier,117.52000000000001
+bordeaux,Bassens,Chambre privée,46.0
+bordeaux,Bassens,Logement entier,142.25
+bordeaux,Beaudsert,Chambre privée,82.5
+bordeaux,Beaudsert,Logement entier,86.0
+bordeaux,Beutre,Chambre privée,56.795
+bordeaux,Beutre,Logement entier,115.51
+bordeaux,Bgles,Chambre privée,48.25
+bordeaux,Bgles,Logement entier,108.5
+bordeaux,Blanquefort,Chambre partagée,27.5
+bordeaux,Blanquefort,Chambre privée,92.0
+bordeaux,Blanquefort,Logement entier,100.0
+bordeaux,Bordeaux Maritime,Chambre partagée,61.0
+bordeaux,Bordeaux Maritime,Chambre privée,57.0
+bordeaux,Bordeaux Maritime,Logement entier,139.0
+bordeaux,Bordeaux Sud,Chambre d'hôtel,174.86
+bordeaux,Bordeaux Sud,Chambre partagée,31.0
+bordeaux,Bordeaux Sud,Chambre privée,71.0
+bordeaux,Bordeaux Sud,Logement entier,121.5
+bordeaux,Bouliac,Chambre privée,78.5
+bordeaux,Bouliac,Logement entier,182.07
+bordeaux,Bourran,Chambre partagée,28.21
+bordeaux,Bourran,Chambre privée,40.5
+bordeaux,Bourran,Logement entier,130.5
+bordeaux,Brivazac-Candau,Chambre privée,64.5
+bordeaux,Brivazac-Candau,Logement entier,86.0
+bordeaux,Bruges,Chambre privée,61.0
+bordeaux,Bruges,Logement entier,114.33
+bordeaux,Cap de Bos,Chambre privée,109.0
+bordeaux,Cap de Bos,Logement entier,87.63499999999999
+bordeaux,Capeyron,Chambre privée,46.0
+bordeaux,Capeyron,Logement entier,114.75
+bordeaux,Carbon-Blanc,Chambre privée,51.67
+bordeaux,Carbon-Blanc,Logement entier,116.0
+bordeaux,Caudran,Chambre partagée,29.13
+bordeaux,Caudran,Chambre privée,68.0
+bordeaux,Caudran,Logement entier,163.33499999999998
+bordeaux,Centre ville (Bordeaux),Chambre d'hôtel,318.0
+bordeaux,Centre ville (Bordeaux),Chambre partagée,30.0
+bordeaux,Centre ville (Bordeaux),Chambre privée,94.5
+bordeaux,Centre ville (Bordeaux),Logement entier,149.0
+bordeaux,Centre ville (Merignac),Chambre privée,51.67
+bordeaux,Centre ville (Merignac),Logement entier,104.0
+bordeaux,Chartrons - Grand Parc - Jardin Public,Chambre d'hôtel,75.0
+bordeaux,Chartrons - Grand Parc - Jardin Public,Chambre privée,78.75
+bordeaux,Chartrons - Grand Parc - Jardin Public,Logement entier,152.0
+bordeaux,Chemin Long,Chambre privée,63.0
+bordeaux,Chemin Long,Logement entier,136.6
+bordeaux,Chiquet-Fontaudin,Chambre privée,37.75
+bordeaux,Chiquet-Fontaudin,Logement entier,72.0
+bordeaux,Eysines,Chambre partagée,70.8
+bordeaux,Eysines,Chambre privée,55.0
+bordeaux,Eysines,Logement entier,116.11500000000001
+bordeaux,Floirac,Chambre privée,69.0
+bordeaux,Floirac,Logement entier,103.0
+bordeaux,France Alouette,Chambre privée,63.5
+bordeaux,France Alouette,Logement entier,101.0
+bordeaux,Gambetta-Mairie-Lissandre,Chambre privée,45.75
+bordeaux,Gambetta-Mairie-Lissandre,Logement entier,104.5
+bordeaux,Gradignan,Chambre privée,47.0
+bordeaux,Gradignan,Logement entier,103.83500000000001
+bordeaux,La Bastide,Chambre partagée,103.0
+bordeaux,La Bastide,Chambre privée,60.36
+bordeaux,La Bastide,Logement entier,131.5
+bordeaux,La Glacire,Chambre privée,55.335
+bordeaux,La Glacire,Logement entier,124.375
+bordeaux,La Paillre-Compostelle,Chambre privée,48.5
+bordeaux,La Paillre-Compostelle,Logement entier,111.0
+bordeaux,Le Bourg,Chambre partagée,26.5
+bordeaux,Le Bourg,Chambre privée,56.0
+bordeaux,Le Bourg,Logement entier,88.5
+bordeaux,Le Bouscat,Chambre privée,53.0
+bordeaux,Le Bouscat,Logement entier,133.17
+bordeaux,Le Burck,Chambre privée,43.0
+bordeaux,Le Burck,Logement entier,125.21
+bordeaux,Le Haillan,Chambre privée,66.25
+bordeaux,Le Haillan,Logement entier,158.53
+bordeaux,Le Monteil,Chambre privée,41.5
+bordeaux,Le Monteil,Logement entier,84.0
+bordeaux,Le Taillan-Mdoc,Chambre privée,58.0
+bordeaux,Le Taillan-Mdoc,Logement entier,148.0
+bordeaux,Le Vallon-Les Echoppes,Chambre privée,232.67
+bordeaux,Le Vallon-Les Echoppes,Logement entier,86.0
+bordeaux,Les Eyquems,Chambre privée,44.5
+bordeaux,Les Eyquems,Logement entier,157.33
+bordeaux,Lormont,Chambre privée,46.67
+bordeaux,Lormont,Logement entier,109.08500000000001
+bordeaux,Magonty,Chambre partagée,31.75
+bordeaux,Magonty,Chambre privée,88.0
+bordeaux,Magonty,Logement entier,261.775
+bordeaux,Martignas-sur-Jalle,Chambre privée,51.75
+bordeaux,Martignas-sur-Jalle,Logement entier,150.0
+bordeaux,Nansouty - Saint Gens,Chambre privée,57.33
+bordeaux,Nansouty - Saint Gens,Logement entier,114.5
+bordeaux,Nos,Chambre privée,52.75
+bordeaux,Nos,Logement entier,99.0
+bordeaux,Palmer-Gravires-Cavailles,Chambre partagée,40.75
+bordeaux,Palmer-Gravires-Cavailles,Chambre privée,48.5
+bordeaux,Palmer-Gravires-Cavailles,Logement entier,90.0
+bordeaux,Parempuyre,Chambre privée,45.75
+bordeaux,Parempuyre,Logement entier,99.0
+bordeaux,Plaisance-Loret-Maregue,Chambre privée,42.0
+bordeaux,Plaisance-Loret-Maregue,Logement entier,90.0
+bordeaux,Saige,Chambre privée,38.8
+bordeaux,Saige,Logement entier,74.33
+bordeaux,Saint Augustin - Tauzin - Alphonse Dupeux,Chambre privée,63.5
+bordeaux,Saint Augustin - Tauzin - Alphonse Dupeux,Logement entier,117.62
+bordeaux,Saint-Aubin-de-Mdoc,Chambre privée,91.5
+bordeaux,Saint-Aubin-de-Mdoc,Logement entier,161.5
+bordeaux,Saint-Louis-de-Montferrand,Chambre privée,53.0
+bordeaux,Saint-Louis-de-Montferrand,Logement entier,98.75
+bordeaux,Saint-Mdard-en-Jalles,Chambre privée,52.0
+bordeaux,Saint-Mdard-en-Jalles,Logement entier,124.0
+bordeaux,Saint-Vincent-de-Paul,Chambre privée,49.0
+bordeaux,Saint-Vincent-de-Paul,Logement entier,117.25
+bordeaux,Sardine,Chambre privée,55.0
+bordeaux,Sardine,Logement entier,88.0
+bordeaux,Talence,Chambre d'hôtel,126.0
+bordeaux,Talence,Chambre privée,50.0
+bordeaux,Talence,Logement entier,96.62
+bordeaux,Toctoucau,Chambre privée,40.0
+bordeaux,Toctoucau,Logement entier,243.25
+bordeaux,Verthamon,Chambre privée,53.0
+bordeaux,Verthamon,Logement entier,117.0
+bordeaux,Villenave-d'Ornon,Chambre partagée,37.0
+bordeaux,Villenave-d'Ornon,Chambre privée,47.33
+bordeaux,Villenave-d'Ornon,Logement entier,99.5
+lyon,1er Arrondissement,Chambre partagée,33.9
+lyon,1er Arrondissement,Chambre privée,69.0
+lyon,1er Arrondissement,Logement entier,126.0
+lyon,2e Arrondissement,Chambre d'hôtel,178.0
+lyon,2e Arrondissement,Chambre partagée,58.5
+lyon,2e Arrondissement,Chambre privée,94.0
+lyon,2e Arrondissement,Logement entier,148.535
+lyon,3e Arrondissement,Chambre privée,68.0
+lyon,3e Arrondissement,Logement entier,107.5
+lyon,4e Arrondissement,Chambre partagée,40.0
+lyon,4e Arrondissement,Chambre privée,68.5
+lyon,4e Arrondissement,Logement entier,122.5
+lyon,5e Arrondissement,Chambre d'hôtel,163.0
+lyon,5e Arrondissement,Chambre partagée,40.5
+lyon,5e Arrondissement,Chambre privée,54.0
+lyon,5e Arrondissement,Logement entier,129.0
+lyon,6e Arrondissement,Chambre privée,72.0
+lyon,6e Arrondissement,Logement entier,120.0
+lyon,7e Arrondissement,Chambre partagée,38.0
+lyon,7e Arrondissement,Chambre privée,63.0
+lyon,7e Arrondissement,Logement entier,108.735
+lyon,8e Arrondissement,Chambre partagée,35.0
+lyon,8e Arrondissement,Chambre privée,51.75
+lyon,8e Arrondissement,Logement entier,95.0
+lyon,9e Arrondissement,Chambre d'hôtel,383.0
+lyon,9e Arrondissement,Chambre partagée,47.86
+lyon,9e Arrondissement,Chambre privée,58.18
+lyon,9e Arrondissement,Logement entier,99.88
+paris,Batignolles-Monceau,Chambre d'hôtel,203.76
+paris,Batignolles-Monceau,Chambre partagée,201.0
+paris,Batignolles-Monceau,Chambre privée,126.0
+paris,Batignolles-Monceau,Logement entier,201.0
+paris,Bourse,Chambre partagée,103.0
+paris,Bourse,Chambre privée,173.5
+paris,Bourse,Logement entier,288.075
+paris,Buttes-Chaumont,Chambre d'hôtel,611.0
+paris,Buttes-Chaumont,Chambre partagée,36.835
+paris,Buttes-Chaumont,Chambre privée,97.0
+paris,Buttes-Chaumont,Logement entier,161.0
+paris,Buttes-Montmartre,Chambre d'hôtel,205.0
+paris,Buttes-Montmartre,Chambre partagée,80.0
+paris,Buttes-Montmartre,Chambre privée,116.17
+paris,Buttes-Montmartre,Logement entier,177.0
+paris,Entrepôt,Chambre d'hôtel,161.5
+paris,Entrepôt,Chambre partagée,55.0
+paris,Entrepôt,Chambre privée,147.0
+paris,Entrepôt,Logement entier,210.67
+paris,Gobelins,Chambre d'hôtel,194.5
+paris,Gobelins,Chambre partagée,47.0
+paris,Gobelins,Chambre privée,113.0
+paris,Gobelins,Logement entier,176.05
+paris,Hôtel-de-Ville,Chambre d'hôtel,950.0
+paris,Hôtel-de-Ville,Chambre partagée,74.0
+paris,Hôtel-de-Ville,Chambre privée,199.66500000000002
+paris,Hôtel-de-Ville,Logement entier,274.0
+paris,Louvre,Chambre d'hôtel,505.0
+paris,Louvre,Chambre partagée,470.2
+paris,Louvre,Chambre privée,222.33499999999998
+paris,Louvre,Logement entier,312.0
+paris,Luxembourg,Chambre d'hôtel,369.0
+paris,Luxembourg,Chambre partagée,161.0
+paris,Luxembourg,Chambre privée,212.25
+paris,Luxembourg,Logement entier,281.20500000000004
+paris,Ménilmontant,Chambre d'hôtel,197.5
+paris,Ménilmontant,Chambre partagée,78.5
+paris,Ménilmontant,Chambre privée,94.0
+paris,Ménilmontant,Logement entier,150.67
+paris,Observatoire,Chambre d'hôtel,257.0
+paris,Observatoire,Chambre partagée,75.5
+paris,Observatoire,Chambre privée,115.0
+paris,Observatoire,Logement entier,182.0
+paris,Opéra,Chambre d'hôtel,279.0
+paris,Opéra,Chambre partagée,262.5
+paris,Opéra,Chambre privée,194.0
+paris,Opéra,Logement entier,240.75
+paris,Palais-Bourbon,Chambre d'hôtel,279.0
+paris,Palais-Bourbon,Chambre privée,232.0
+paris,Palais-Bourbon,Logement entier,269.0
+paris,Panthéon,Chambre d'hôtel,453.5
+paris,Panthéon,Chambre partagée,71.0
+paris,Panthéon,Chambre privée,175.33
+paris,Panthéon,Logement entier,246.83
+paris,Passy,Chambre d'hôtel,312.33500000000004
+paris,Passy,Chambre partagée,78.0
+paris,Passy,Chambre privée,149.0
+paris,Passy,Logement entier,250.0
+paris,Popincourt,Chambre d'hôtel,260.0
+paris,Popincourt,Chambre partagée,50.0
+paris,Popincourt,Chambre privée,140.0
+paris,Popincourt,Logement entier,200.315
+paris,Reuilly,Chambre d'hôtel,230.0
+paris,Reuilly,Chambre partagée,62.0
+paris,Reuilly,Chambre privée,118.18
+paris,Reuilly,Logement entier,179.70999999999998
+paris,Temple,Chambre d'hôtel,700.0
+paris,Temple,Chambre partagée,49.5
+paris,Temple,Chambre privée,181.0
+paris,Temple,Logement entier,279.59
+paris,Vaugirard,Chambre d'hôtel,206.0
+paris,Vaugirard,Chambre partagée,91.0
+paris,Vaugirard,Chambre privée,139.66500000000002
+paris,Vaugirard,Logement entier,213.0
+paris,Élysée,Chambre d'hôtel,366.5
+paris,Élysée,Chambre partagée,261.0
+paris,Élysée,Chambre privée,262.83500000000004
+paris,Élysée,Logement entier,319.0
+pays-basque,Ahaxe-Alciette-Bascassan,Logement entier,438.75
+pays-basque,Ahetze,Chambre privée,106.5
+pays-basque,Ahetze,Logement entier,209.275
+pays-basque,Aincille,Logement entier,99.97999999999999
+pays-basque,Ainhice-Mongelos,Chambre privée,75.59
+pays-basque,Ainhice-Mongelos,Logement entier,90.255
+pays-basque,Ainhoa,Chambre privée,120.0
+pays-basque,Ainhoa,Logement entier,120.24000000000001
+pays-basque,Aldudes,Chambre privée,115.0
+pays-basque,Aldudes,Logement entier,140.0
+pays-basque,Alos-Sibas-Abense,Chambre privée,58.0
+pays-basque,Alos-Sibas-Abense,Logement entier,106.0
+pays-basque,AlÃ§ay-AlÃ§abÃ©hÃ©ty-Sunharette,Logement entier,186.2
+pays-basque,Amendeuix-Oneix,Chambre privée,82.4
+pays-basque,Amendeuix-Oneix,Logement entier,255.0
+pays-basque,Amorots-Succos,Chambre privée,83.0
+pays-basque,Amorots-Succos,Logement entier,97.0
+pays-basque,Anglet,Chambre partagée,49.0
+pays-basque,Anglet,Chambre privée,74.255
+pays-basque,Anglet,Logement entier,161.48000000000002
+pays-basque,Anhaux,Chambre privée,74.5
+pays-basque,Anhaux,Logement entier,182.67
+pays-basque,Arbonne,Chambre privée,132.67
+pays-basque,Arbonne,Logement entier,320.20000000000005
+pays-basque,Arbouet-Sussaute,Logement entier,83.0
+pays-basque,ArbÃ©rats-SillÃ¨gue,Logement entier,49.0
+pays-basque,Arcangues,Chambre privée,119.0
+pays-basque,Arcangues,Logement entier,239.72500000000002
+pays-basque,Arhansus,Logement entier,230.0
+pays-basque,Armendarits,Logement entier,100.5
+pays-basque,ArnÃ©guy,Logement entier,138.86
+pays-basque,Aroue-Ithorots-OlhaÃ¯by,Chambre privée,85.0
+pays-basque,Aroue-Ithorots-OlhaÃ¯by,Logement entier,987.5
+pays-basque,Arrast-Larrebieu,Chambre privée,137.0
+pays-basque,Arrast-Larrebieu,Logement entier,160.0
+pays-basque,Arraute-Charritte,Chambre privée,72.75
+pays-basque,Arraute-Charritte,Logement entier,114.5
+pays-basque,Ascain,Chambre privée,80.5
+pays-basque,Ascain,Logement entier,142.67
+pays-basque,Ascarat,Chambre privée,171.5
+pays-basque,Ascarat,Logement entier,80.5
+pays-basque,Aussurucq,Logement entier,80.0
+pays-basque,Ayherre,Chambre privée,150.5
+pays-basque,Ayherre,Logement entier,138.31
+pays-basque,AÃ¯cirits-Camou-Suhast,Chambre privée,114.5
+pays-basque,AÃ¯cirits-Camou-Suhast,Logement entier,194.67
+pays-basque,Banca,Chambre privée,111.5
+pays-basque,Banca,Logement entier,158.0
+pays-basque,Barcus,Chambre privée,68.0
+pays-basque,Barcus,Logement entier,135.17
+pays-basque,Bardos,Chambre privée,75.0
+pays-basque,Bardos,Logement entier,211.0
+pays-basque,Bassussarry,Chambre privée,92.0
+pays-basque,Bassussarry,Logement entier,298.0
+pays-basque,Bayonne,Chambre d'hôtel,108.5
+pays-basque,Bayonne,Chambre partagée,32.0
+pays-basque,Bayonne,Chambre privée,68.5
+pays-basque,Bayonne,Logement entier,123.36500000000001
+pays-basque,Beyrie-sur-Joyeuse,Logement entier,95.125
+pays-basque,Biarritz,Chambre privée,121.0
+pays-basque,Biarritz,Logement entier,196.925
+pays-basque,Bidache,Chambre privée,87.5
+pays-basque,Bidache,Logement entier,122.68
+pays-basque,Bidarray,Logement entier,196.33499999999998
+pays-basque,Bidart,Chambre partagée,43.94
+pays-basque,Bidart,Chambre privée,120.0
+pays-basque,Bidart,Logement entier,191.5
+pays-basque,Biriatou,Chambre privée,181.0
+pays-basque,Biriatou,Logement entier,131.5
+pays-basque,Bonloc,Logement entier,115.355
+pays-basque,Boucau,Chambre privée,71.0
+pays-basque,Boucau,Logement entier,160.0
+pays-basque,Briscous,Chambre privée,78.43
+pays-basque,Briscous,Logement entier,236.14499999999998
+pays-basque,BÃ©guios,Logement entier,448.5
+pays-basque,BÃ©hasque-Lapiste,Logement entier,80.0
+pays-basque,BÃ©horlÃ©guy,Chambre privée,92.0
+pays-basque,Cambo-les-Bains,Chambre privée,69.0
+pays-basque,Cambo-les-Bains,Logement entier,81.14
+pays-basque,Came,Chambre privée,101.5
+pays-basque,Came,Logement entier,135.0
+pays-basque,Camou-Cihigue,Chambre privée,36.75
+pays-basque,Caro,Logement entier,165.5
+pays-basque,Charritte-de-Bas,Logement entier,115.4
+pays-basque,ChÃ©raute,Chambre privée,82.0
+pays-basque,ChÃ©raute,Logement entier,114.5
+pays-basque,Ciboure,Chambre d'hôtel,118.0
+pays-basque,Ciboure,Chambre privée,119.0
+pays-basque,Ciboure,Logement entier,165.57
+pays-basque,Domezain-Berraute,Chambre privée,42.5
+pays-basque,Domezain-Berraute,Logement entier,68.5
+pays-basque,Espelette,Chambre privée,120.0
+pays-basque,Espelette,Logement entier,109.75
+pays-basque,EspÃ¨s-Undurein,Chambre privée,63.0
+pays-basque,EspÃ¨s-Undurein,Logement entier,143.0
+pays-basque,EstÃ©renÃ§uby,Logement entier,107.88499999999999
+pays-basque,Etcharry,Chambre privée,52.0
+pays-basque,Gabat,Chambre privée,63.0
+pays-basque,Gabat,Logement entier,122.5
+pays-basque,Gamarthe,Logement entier,57.33
+pays-basque,Garris,Logement entier,142.785
+pays-basque,Gotein-Libarrenx,Chambre privée,74.15
+pays-basque,Gotein-Libarrenx,Logement entier,128.25
+pays-basque,Guiche,Chambre privée,126.0
+pays-basque,Guiche,Logement entier,123.5
+pays-basque,GuÃ©thary,Chambre privée,100.66499999999999
+pays-basque,GuÃ©thary,Logement entier,220.95
+pays-basque,Halsou,Chambre privée,59.5
+pays-basque,Halsou,Logement entier,125.6
+pays-basque,Hasparren,Chambre privée,92.0
+pays-basque,Hasparren,Logement entier,97.0
+pays-basque,Haux,Logement entier,83.83
+pays-basque,Hendaye,Chambre privée,99.29
+pays-basque,Hendaye,Logement entier,148.49
+pays-basque,Hosta,Chambre privée,92.0
+pays-basque,Hosta,Logement entier,132.875
+pays-basque,HÃ©lette,Chambre privée,58.2
+pays-basque,HÃ©lette,Logement entier,145.75
+pays-basque,Ibarrolle,Logement entier,150.33
+pays-basque,Idaux-Mendy,Logement entier,215.225
+pays-basque,Iholdy,Chambre privée,119.0
+pays-basque,Iholdy,Logement entier,213.16500000000002
+pays-basque,Ilharre,Chambre privée,80.0
+pays-basque,Irissarry,Chambre privée,69.0
+pays-basque,Irissarry,Logement entier,165.5
+pays-basque,IroulÃ©guy,Chambre privée,115.0
+pays-basque,IroulÃ©guy,Logement entier,128.46
+pays-basque,Ispoure,Chambre privée,86.0
+pays-basque,Ispoure,Logement entier,115.0
+pays-basque,Isturits,Logement entier,174.1
+pays-basque,Itxassou,Chambre privée,80.0
+pays-basque,Itxassou,Logement entier,110.0
+pays-basque,Jatxou,Chambre privée,104.72
+pays-basque,Jatxou,Logement entier,350.0
+pays-basque,Jaxu,Logement entier,163.66500000000002
+pays-basque,Juxue,Logement entier,86.0
+pays-basque,L'HÃ´pital-Saint-Blaise,Logement entier,74.25
+pays-basque,La Bastide-Clairence,Chambre privée,126.5
+pays-basque,La Bastide-Clairence,Logement entier,145.4
+pays-basque,Lacarre,Chambre privée,128.0
+pays-basque,Lacarre,Logement entier,115.5
+pays-basque,Laguinge-Restoue,Logement entier,155.625
+pays-basque,Lahonce,Chambre privée,68.0
+pays-basque,Lahonce,Logement entier,216.86
+pays-basque,Lantabat,Chambre privée,105.75
+pays-basque,Lantabat,Logement entier,97.6
+pays-basque,Larceveau-Arros-Cibits,Chambre privée,126.0
+pays-basque,Larceveau-Arros-Cibits,Logement entier,137.0
+pays-basque,Larrau,Logement entier,68.5
+pays-basque,Larressore,Chambre partagée,77.0
+pays-basque,Larressore,Chambre privée,72.91499999999999
+pays-basque,Larressore,Logement entier,114.75
+pays-basque,Larribar-Sorhapuru,Logement entier,93.6
+pays-basque,Lasse,Logement entier,148.59
+pays-basque,Lecumberry,Logement entier,168.0
+pays-basque,Lichans-Sunhar,Logement entier,117.0
+pays-basque,Lichos,Chambre privée,103.0
+pays-basque,Lichos,Logement entier,274.0
+pays-basque,Licq-AthÃ©rey,Logement entier,126.75
+pays-basque,Louhossoa,Chambre privée,60.5
+pays-basque,Louhossoa,Logement entier,95.33
+pays-basque,Macaye,Logement entier,123.0
+pays-basque,Masparraute,Chambre privée,103.0
+pays-basque,Masparraute,Logement entier,185.625
+pays-basque,MaulÃ©on-Licharre,Chambre privée,50.5
+pays-basque,MaulÃ©on-Licharre,Logement entier,82.0
+pays-basque,Mendionde,Logement entier,172.14499999999998
+pays-basque,Menditte,Logement entier,161.08499999999998
+pays-basque,Mendive,Logement entier,95.0
+pays-basque,Moncayolle-Larrory-Mendibieu,Chambre privée,89.0
+pays-basque,Moncayolle-Larrory-Mendibieu,Logement entier,107.0
+pays-basque,Montory,Logement entier,176.67
+pays-basque,Mouguerre,Chambre d'hôtel,105.0
+pays-basque,Mouguerre,Chambre privée,103.0
+pays-basque,Mouguerre,Logement entier,241.43
+pays-basque,MÃ©harin,Logement entier,140.5
+pays-basque,Ordiarp,Logement entier,139.0
+pays-basque,OrÃ¨gue,Logement entier,155.2
+pays-basque,Osserain-Rivareyte,Logement entier,153.25
+pays-basque,OssÃ¨s,Chambre privée,112.5
+pays-basque,OssÃ¨s,Logement entier,92.22
+pays-basque,Ostabat-Asme,Logement entier,71.5
+pays-basque,Pagolle,Chambre privée,113.0
+pays-basque,Pagolle,Logement entier,937.43
+pays-basque,Roquiague,Logement entier,69.5
+pays-basque,Saint-Esteben,Chambre privée,114.33
+pays-basque,Saint-Esteben,Logement entier,164.2
+pays-basque,Saint-Jean-Pied-de-Port,Chambre partagée,29.0
+pays-basque,Saint-Jean-Pied-de-Port,Chambre privée,107.0
+pays-basque,Saint-Jean-Pied-de-Port,Logement entier,110.07
+pays-basque,Saint-Jean-de-Luz,Chambre privée,94.5
+pays-basque,Saint-Jean-de-Luz,Logement entier,171.41500000000002
+pays-basque,Saint-Jean-le-Vieux,Chambre privée,57.75
+pays-basque,Saint-Jean-le-Vieux,Logement entier,126.0
+pays-basque,Saint-Just-Ibarre,Logement entier,24.0
+pays-basque,Saint-Martin-d'Arberoue,Chambre privée,59.0
+pays-basque,Saint-Martin-d'Arberoue,Logement entier,232.0
+pays-basque,Saint-Martin-d'Arrossa,Chambre privée,69.0
+pays-basque,Saint-Martin-d'Arrossa,Logement entier,97.0
+pays-basque,Saint-Michel,Logement entier,106.8
+pays-basque,Saint-Palais,Chambre privée,149.5
+pays-basque,Saint-Palais,Logement entier,79.0
+pays-basque,Saint-Pierre-d'Irube,Chambre privée,45.65
+pays-basque,Saint-Pierre-d'Irube,Logement entier,171.33
+pays-basque,Saint-PÃ©e-sur-Nivelle,Chambre privée,78.5
+pays-basque,Saint-PÃ©e-sur-Nivelle,Logement entier,141.75
+pays-basque,Saint-Ãtienne-de-BaÃ¯gorry,Chambre privée,115.0
+pays-basque,Saint-Ãtienne-de-BaÃ¯gorry,Logement entier,107.29
+pays-basque,Sainte-EngrÃ¢ce,Logement entier,125.75
+pays-basque,Sames,Chambre privée,90.5
+pays-basque,Sames,Logement entier,126.83
+pays-basque,Sare,Chambre privée,83.0
+pays-basque,Sare,Logement entier,149.33499999999998
+pays-basque,Sauguis-Saint-Ãtienne,Logement entier,96.5
+pays-basque,SouraÃ¯de,Logement entier,107.0
+pays-basque,Suhescun,Logement entier,95.33
+pays-basque,Tardets-Sorholus,Logement entier,123.665
+pays-basque,Uhart-Cize,Chambre privée,107.5
+pays-basque,Uhart-Cize,Logement entier,87.0
+pays-basque,Uhart-Mixe,Chambre privée,29.33
+pays-basque,Uhart-Mixe,Logement entier,188.0
+pays-basque,Urcuit,Chambre privée,63.0
+pays-basque,Urcuit,Logement entier,199.0
+pays-basque,Urepel,Chambre privée,63.0
+pays-basque,Urepel,Logement entier,105.25
+pays-basque,Urrugne,Chambre privée,111.0
+pays-basque,Urrugne,Logement entier,153.75
+pays-basque,Urt,Chambre privée,131.5
+pays-basque,Urt,Logement entier,130.0
+pays-basque,Ustaritz,Chambre privée,75.0
+pays-basque,Ustaritz,Logement entier,162.0
+pays-basque,Villefranque,Chambre privée,74.33
+pays-basque,Villefranque,Logement entier,154.06
+pays-basque,Viodos-Abense-de-Bas,Logement entier,176.25

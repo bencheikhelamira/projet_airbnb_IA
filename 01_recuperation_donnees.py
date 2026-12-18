@@ -20,6 +20,16 @@ DOSSIER_BRUT = Path(__file__).parent / "data" / "brut"
 ENTETES = {"User-Agent": "Mozilla/5.0"}
 
 
+# Les anciennes dates n'apparaissent sur le site qu'après un clic sur "show archived data" :
+# requests ne les voit pas, donc on les ajoute à la main (région, dates).
+ARCHIVES = {
+    "bordeaux": ("nouvelle-aquitaine", ["2025-12-22", "2026-03-25", "2026-06-22"]),
+    "lyon": ("auvergne-rhone-alpes", ["2025-12-22", "2026-03-25", "2026-06-22"]),
+    "paris": ("ile-de-france", ["2025-12-13", "2026-03-21", "2026-06-16"]),
+    # %C3%A9 est la façon d'écrire "é" dans une adresse web
+    "pays-basque": ("pyr%C3%A9n%C3%A9es-atlantiques", ["2025-12-25", "2026-03-26", "2026-06-23"]),
+}
+
 def trouver_liens(html):
     """Cherche dans le code de la page tous les liens listings.csv.gz des villes choisies."""
     motif = re.compile(
@@ -51,11 +61,19 @@ def main():
     print("Je récupère la liste des fichiers sur le site...")
     reponse = requests.get(URL_PAGE, headers=ENTETES, timeout=60)
     reponse.raise_for_status()
+    reponse.encoding = "utf-8"  # sinon les accents de "pyrénées" sont mal lus
     liens = trouver_liens(reponse.text)
 
     if not liens:
         print("Je n'ai trouvé aucun lien, le site a peut-être changé de forme.")
         return
+
+    # on ajoute les anciennes dates
+    for ville, (region, dates) in ARCHIVES.items():
+        for date in dates:
+            liens[(ville, date)] = (
+                f"https://data.insideairbnb.com/france/{region}/{ville}/{date}/data/listings.csv.gz"
+            )
 
     # petit résumé : combien de dates par ville
     for ville in VILLES:

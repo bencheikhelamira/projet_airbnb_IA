@@ -9,6 +9,14 @@ NOMS_VILLES = {
     "pays-basque": "Pays Basque",
 }
 
+# les modèles, dans l'ordre où on les affiche
+MODELES = {
+    "baseline": "Baseline",
+    "ridge": "Ridge",
+    "lightgbm": "LightGBM",
+    "catboost": "CatBoost",
+}
+
 # points de référence pour calculer la distance au centre
 # pour le Pays Basque j'en mets plusieurs car la zone est très étalée
 CENTRES = {
@@ -64,7 +72,6 @@ NOMS_VARIABLES = {
     "nb_avis": "Nombre d'avis",
     "note_globale": "Note des voyageurs",
     "superhost": "Superhôte",
-    "reservation_instantanee": "Réservation instantanée",
     "anciennete_hote_ans": "Ancienneté de l'hôte",
     "nb_annonces_hote": "Annonces de l'hôte",
     "nuits_min": "Nuits minimum",

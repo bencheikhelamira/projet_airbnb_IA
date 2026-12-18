@@ -23,8 +23,8 @@ COLONNES_BRUTES = [
     "id", "price", "neighbourhood_cleansed", "latitude", "longitude",
     "room_type", "property_type", "accommodates", "bathrooms", "bathrooms_text",
     "bedrooms", "beds", "amenities", "minimum_nights", "number_of_reviews",
-    "review_scores_rating", "host_is_superhost", "host_since", "instant_bookable",
-    "calculated_host_listings_count",
+    "review_scores_rating", "host_is_superhost", "hosts_time_as_host_years",
+    "hosts_time_as_host_months", "calculated_host_listings_count",
 ]
 
 # room_type en français
@@ -78,6 +78,12 @@ def nettoyer_fichier(chemin):
         df["price"].astype(str).str.replace(r"[^0-9.]", "", regex=True), errors="coerce"
     )
     avant = len(df)
+
+    # certains fichiers n'ont aucun prix (ceux de décembre 2025), on les ignore
+    if df["prix"].notna().sum() == 0:
+        print(f"  {nom} : aucun prix dans ce fichier, on l'ignore")
+        return None
+
     df = df[df["prix"].between(PRIX_MIN, PRIX_MAX)]
 
     # on enlève les lignes où il manque la position ou le quartier, impossible de les utiliser
@@ -110,13 +116,12 @@ def nettoyer_fichier(chemin):
     for cle, (libelle, mots) in EQUIPEMENTS.items():
         df["eq_" + cle] = equip.str.contains("|".join(mots)).astype(int)
 
-    # --- avis, hôte, réservation ---
+    # --- avis et hôte ---
     df["nb_avis"] = df["number_of_reviews"]
     df["note_globale"] = df["review_scores_rating"]   # vide quand il n'y a pas d'avis
     df["superhost"] = (df["host_is_superhost"] == "t").astype(int)
-    df["reservation_instantanee"] = (df["instant_bookable"] == "t").astype(int)
-    anciennete = (df["date_snapshot"] - pd.to_datetime(df["host_since"], errors="coerce")).dt.days / 365
-    df["anciennete_hote_ans"] = anciennete.clip(lower=0).round(2)
+    # dans les fichiers récents la date host_since est vide, mais on a l'ancienneté en années et en mois
+    df["anciennete_hote_ans"] = (df["hosts_time_as_host_years"] + df["hosts_time_as_host_months"] / 12).round(2)
     df["nb_annonces_hote"] = df["calculated_host_listings_count"]
     df["nuits_min"] = df["minimum_nights"].clip(upper=365)
 
@@ -137,6 +142,7 @@ def main():
 
     print("Nettoyage des fichiers :")
     morceaux = [nettoyer_fichier(f) for f in fichiers]
+    morceaux = [m for m in morceaux if m is not None]   # on retire les fichiers ignorés
     tout = pd.concat(morceaux, ignore_index=True)
 
     colonnes_finales = (
@@ -144,7 +150,7 @@ def main():
          "latitude", "longitude", "distance_centre_km", "capacite", "chambres", "lits",
          "salles_de_bain", "salle_de_bain_partagee", "nb_equipements"]
         + ["eq_" + cle for cle in EQUIPEMENTS]
-        + ["nb_avis", "note_globale", "superhost", "reservation_instantanee",
+        + ["nb_avis", "note_globale", "superhost",
            "anciennete_hote_ans", "nb_annonces_hote", "nuits_min", "mois", "prix"]
     )
     tout = tout[colonnes_finales]

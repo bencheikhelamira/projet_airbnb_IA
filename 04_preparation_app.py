@@ -1,7 +1,7 @@
 # 04 - Préparation des données pour l'application web
 # On résume les données propres dans de petits fichiers faciles à charger par le site :
-#   - modeles/donnees_app.json : stats par ville, points de la carte, évolution des prix...
-#   - modeles/annonces_recentes.csv : les annonces de la dernière date (pour les logements comparables)
+#   - modeles/donnees_app.json : stats par ville, points de la carte, graphiques de la partie visualisation...
+#   - modeles/annonces_recentes.csv : les annonces de la dernière date (pour trouver le quartier et les logements comparables)
 
 import json
 from pathlib import Path
@@ -9,13 +9,31 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from outils import EQUIPEMENTS, NOMS_VILLES
+from outils import CENTRES, EQUIPEMENTS, NOMS_VILLES
 
 RACINE = Path(__file__).parent
 DOSSIER_PROPRE = RACINE / "data" / "propre"
 DOSSIER_MODELES = RACINE / "modeles"
 
 NB_POINTS_CARTE = 1500   # nombre d'annonces affichées sur la carte pour chaque ville
+
+
+def prime_equipements(actuel):
+    """Pour chaque équipement : prix médian avec, prix médian sans, et l'écart en %."""
+    lignes = []
+    for cle, (libelle, _) in EQUIPEMENTS.items():
+        colonne = "eq_" + cle
+        if colonne not in actuel.columns:
+            continue
+        avec = actuel[actuel[colonne] == 1]["prix"]
+        sans = actuel[actuel[colonne] == 0]["prix"]
+        # si presque personne n'a (ou n'a pas) l'équipement, la comparaison ne veut rien dire
+        if len(avec) < 30 or len(sans) < 30:
+            continue
+        ecart = (avec.median() / sans.median() - 1) * 100
+        lignes.append({"libelle": libelle, "avec": round(float(avec.median()), 1),
+                       "sans": round(float(sans.median()), 1), "ecart_pct": round(float(ecart), 1)})
+    return sorted(lignes, key=lambda x: -x["ecart_pct"])
 
 
 def main():
@@ -65,6 +83,31 @@ def main():
             for r in evolution.itertuples()
         ]
 
+        # prix médian selon la distance au centre
+        bornes_km = [0, 1, 2, 4, 8, 1000]
+        noms_km = ["moins de 1 km", "1 à 2 km", "2 à 4 km", "4 à 8 km", "plus de 8 km"]
+        bandes = pd.cut(actuel["distance_centre_km"], bins=bornes_km, labels=noms_km, right=False)
+        par_distance = actuel.groupby(bandes, observed=True)["prix"].agg(["count", "median"])
+        distance = [
+            {"bande": str(b), "prix_median": round(float(r["median"]), 1), "nb": int(r["count"])}
+            for b, r in par_distance.iterrows() if r["count"] >= 10
+        ]
+
+        # prix médian selon le type de logement
+        par_type = actuel.groupby("type_logement")["prix"].agg(["count", "median"]).reset_index()
+        types = [
+            {"nom": r.type_logement, "nb": int(r.count), "prix_median": round(float(r.median), 1)}
+            for r in par_type.itertuples() if r.count >= 10
+        ]
+
+        # prix médian selon le nombre de voyageurs (on regroupe à partir de 7)
+        cap = actuel["capacite"].clip(upper=7)
+        par_cap = actuel.groupby(cap)["prix"].agg(["count", "median"])
+        capacite = [
+            {"voyageurs": ("7 et plus" if c >= 7 else str(int(c))), "prix_median": round(float(r["median"]), 1)}
+            for c, r in par_cap.iterrows() if r["count"] >= 10
+        ]
+
         # un échantillon d'annonces pour la carte : [lat, lon, prix, quartier, type, capacité]
         echantillon = actuel.sample(min(NB_POINTS_CARTE, len(actuel)), random_state=42)
         points = [
@@ -73,16 +116,28 @@ def main():
             for r in echantillon.itertuples()
         ]
 
+        # position de la bulle sur la carte de France : le milieu des points de référence de la ville
+        reperes = np.array(CENTRES[ville])
+
         villes[ville] = {
             "nom": NOMS_VILLES.get(ville, ville),
             "centre": [round(float(actuel["latitude"].median()), 5), round(float(actuel["longitude"].median()), 5)],
+            "position_france": [round(float(reperes[:, 0].mean()), 4), round(float(reperes[:, 1].mean()), 4)],
             "date": str(derniere.date()),
             "nb_annonces": int(len(actuel)),
+            "nb_annonces_total": int(df["id"].nunique()),
             "prix_median": round(float(actuel["prix"].median()), 1),
+            "prix_moyen": round(float(actuel["prix"].mean()), 1),
+            "note_mediane": round(float(actuel["note_globale"].median()), 2) if actuel["note_globale"].notna().any() else None,
+            "part_superhost": round(float(actuel["superhost"].mean() * 100), 1),
             "nb_equipements_median": int(actuel["nb_equipements"].median()),
             "quartiers": quartiers,
             "repartition": {"etiquettes": etiquettes, "pourcentages": [float(x) for x in pourcentages.fillna(0)]},
             "evolution": evolution,
+            "distance": distance,
+            "types": types,
+            "capacite": capacite,
+            "equipements": prime_equipements(actuel),
             "points": points,
         }
         print(f"{ville} : {len(actuel)} annonces au {derniere.date()}")
@@ -102,6 +157,10 @@ def main():
 
     donnees = {
         "villes": villes,
+        "total": {
+            "nb_annonces": int(sum(v["nb_annonces"] for v in villes.values())),
+            "prix_median": round(float(toutes["prix"].median()), 1),
+        },
         "equipements": [{"cle": cle, "libelle": libelle} for cle, (libelle, _) in EQUIPEMENTS.items()],
         "types_logement": types_logement,
         "types_propriete": types_propriete,
